@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="theme-color" content="#071114">
+    <title>Fenlight</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <canvas id="board"></canvas>
+
+    <div id="hud" hidden>
+        <span id="name"></span>
+        <div id="bar"></div>
+        <div class="tools">
+            <button id="share" title="How much each lantern sends (S)">50%</button>
+            <button id="speed" title="Game speed (F)">1×</button>
+            <button id="pause" title="Pause (Space)">❚❚</button>
+            <button id="mute" title="Sound">♪</button>
+            <button id="menubtn" title="Menu">☰</button>
+        </div>
+    </div>
+    <div id="hint" hidden></div>
+
+    <div id="menu" class="overlay" hidden>
+        <div class="panel">
+            <h1>Fenlight</h1>
+            <p class="tag">Light the fen, one lantern at a time.</p>
+            <div id="levels"></div>
+            <div class="skirmish">
+                <span>Skirmish</span>
+                <select id="srivals" aria-label="Rivals">
+                    <option value="1">1 rival</option>
+                    <option value="2">2 rivals</option>
+                    <option value="3" selected>3 rivals</option>
+                </select>
+                <select id="sskill" aria-label="Rival skill">
+                    <option value="glimmer">Glimmer (easy)</option>
+                    <option value="glow" selected>Glow (steady)</option>
+                    <option value="blaze">Blaze (fierce)</option>
+                </select>
+                <select id="ssize" aria-label="Map size">
+                    <option value="3">Small fen</option>
+                    <option value="4" selected>Medium fen</option>
+                    <option value="6">Large fen</option>
+                </select>
+                <button id="skirmish" class="primary">Play</button>
+            </div>
+            <p class="how">Your lanterns grow fireflies. <b>Drag</b> from your lantern to another to send some of
+                them (or tap yours, then tap the target). Drag across several of yours to send from them all.
+                More fireflies than a lantern holds takes it. Rival fireflies that meet in flight destroy each other.
+                Light every lantern to win.</p>
+        </div>
+    </div>
+
+    <div id="result" class="overlay" hidden>
+        <div class="panel small">
+            <h2 id="rtitle"></h2>
+            <p id="rsub"></p>
+            <div id="rbuttons"></div>
+        </div>
+    </div>
+
+    <!-- Plain scripts (no modules) so the game works when index.html is opened straight from disk. -->
+    <script src="js/util.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/sim.js"></script>
+    <script src="js/bot.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
